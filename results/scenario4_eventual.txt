@@ -1,0 +1,12 @@
+Scenario 4: Network Delay Effect
+--------------------------------
+Mode: eventual
+
+PUT Status: 200
+PUT Latency: 57 ms
+PUT Error: <nil>
+Final GET Response: {"key":"s4_eventual_1781641392552","value":"delay_test","version":1,"updated_by":"replica1"}
+
+Convergence Time: 5 ms
+Stale Reads: 0
+Key: s4_eventual_1781641392552

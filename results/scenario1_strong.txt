@@ -1,0 +1,20 @@
+Scenario 1: Temporary Inconsistency
+-----------------------------------
+Mode: strong
+
+PUT Status: 200
+PUT Latency: 70 ms
+PUT Error: <nil>
+PUT Response: {"message":"value saved on majority of replicas","mode":"strong","record":{"key":"s1_strong_1781627576812","value":"10","version":1,"updated_by":"replica1"},"replica":"replica1","status":"OK","updatedReplicas":3}
+
+
+Immediate GET Status: 200
+Immediate GET Latency: 5 ms
+Immediate GET Error: <nil>
+Immediate GET Response: {"key":"s1_strong_1781627576812","value":"10","version":1,"updated_by":"replica1"}
+
+
+Final GET Response: {"key":"s1_strong_1781627576812","value":"10","version":1,"updated_by":"replica1"}
+
+Convergence Time: 1 ms
+Stale Reads: 0

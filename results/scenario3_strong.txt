@@ -1,0 +1,22 @@
+Scenario 3: Concurrent Conflict
+-------------------------------
+Mode: strong
+
+First Write Status: 200
+First Write Latency: 47 ms
+First Write Error: <nil>
+First Write Response: {"status":"ACK","replica":"replica3","applied":true,"reason":"new key accepted"}
+
+
+Second Write Status: 200
+Second Write Latency: 1 ms
+Second Write Error: <nil>
+Second Write Response: {"status":"ACK","replica":"replica3","applied":true,"reason":"conflict resolved: larger replica ID wins"}
+
+
+Final GET Status: 200
+Final GET Latency: 0 ms
+Final GET Error: <nil>
+Final Value: {"key":"s3_strong_1781640622569","value":"200","version":1,"updated_by":"replica2"}
+
+Key: s3_strong_1781640622569

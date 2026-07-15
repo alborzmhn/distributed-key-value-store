@@ -1,0 +1,10 @@
+Scenario 2: Replica Failure
+---------------------------
+Mode: strong
+
+PUT Status: 503
+PUT Latency: 52 ms
+PUT Error: <nil>
+PUT Response: PUT failed: majority of replicas not available
+
+Key: s2_strong_1781628141407

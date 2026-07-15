@@ -1,0 +1,20 @@
+Scenario 1: Temporary Inconsistency
+-----------------------------------
+Mode: eventual
+
+PUT Status: 200
+PUT Latency: 32 ms
+PUT Error: <nil>
+PUT Response: {"message":"value saved locally and replication started asynchronously","mode":"eventual","record":{"key":"s1_eventual_1781627414470","value":"10","version":1,"updated_by":"replica1"},"replica":"replica1","status":"OK"}
+
+
+Immediate GET Status: 404
+Immediate GET Latency: 3 ms
+Immediate GET Error: <nil>
+Immediate GET Response: key not found
+
+
+Final GET Response: {"key":"s1_eventual_1781627414470","value":"10","version":1,"updated_by":"replica1"}
+
+Convergence Time: 2023 ms
+Stale Reads: 21

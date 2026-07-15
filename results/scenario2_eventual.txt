@@ -1,0 +1,10 @@
+Scenario 2: Replica Failure
+---------------------------
+Mode: eventual
+
+PUT Status: 200
+PUT Latency: 49 ms
+PUT Error: <nil>
+PUT Response: {"message":"value saved locally and replication started asynchronously","mode":"eventual","record":{"key":"s2_eventual_1781627967858","value":"failure_test","version":1,"updated_by":"replica1"},"replica":"replica1","status":"OK"}
+
+Key: s2_eventual_1781627967858
